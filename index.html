@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phantom Lockbox</title>
+<meta name="description" content="Play Phantom Lockbox in your browser: a three-lock terminal escape room with brass dials and a note taped to the lid.">
+<style>
+  :root {
+    --table: #1e2328;
+    --plate: #2b3239;
+    --plate-edge: #454f5b;
+    --plate-dark: #1c2126;
+    --key: #363f48;
+    --key-hover: #404a55;
+    --well: #111417;
+    --well-edge: #0a0c0e;
+    --bone: #eee8dc;
+    --story: #d8d2c4;
+    --muted: #b3ad9f;
+    --brass: #d4af62;
+    --brass-hi: #e6c87c;
+    --brass-btn: #c9a259;
+    --brass-btn-hover: #dab56b;
+    --ink: #1a150b;
+    --blued: #a6cfe0;
+    --oxide: #f2967e;
+    --rule: #46505c;
+    --hairline: #363f48;
+    --stencil: Bahnschrift, "DIN Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+    --mono: "Cascadia Code", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+    --typewriter: "Courier New", Courier, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--table);
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 4px);
+    color: var(--bone);
+    font-family: var(--stencil);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 20px 28px 36px;
+  }
+
+  a { color: var(--brass); text-underline-offset: 3px; }
+  a:hover { color: var(--brass-hi); }
+
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  :focus-visible {
+    outline: 2px solid var(--brass-hi);
+    outline-offset: 3px;
+  }
+
+  .wrap { max-width: 1140px; margin: 0 auto; }
+
+  /* Nameplate strip — plain stenciled type on steel, no badge chrome */
+  .masthead {
+    display: flex; align-items: flex-
