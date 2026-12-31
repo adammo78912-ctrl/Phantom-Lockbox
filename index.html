@@ -65,4 +65,96 @@
 
   /* Nameplate strip — plain stenciled type on steel, no badge chrome */
   .masthead {
-    display: flex; align-items: flex-
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+    padding: 0 4px 10px; margin-bottom: 12px;
+    border-bottom: 2px solid var(--plate-edge);
+  }
+  .masthead h1 {
+    margin: 0;
+    font-family: var(--stencil);
+    font-variation-settings: "wdth" 88, "wght" 700;
+    font-size: 1.85rem; line-height: 1.05;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--bone);
+    text-shadow: 0 1px 0 #0d1013, 0 -1px 0 #49535f;
+  }
+  .mast-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+
+  #statusPill {
+    font-family: var(--stencil);
+    font-variation-settings: "wdth" 92, "wght" 600;
+    font-size: 0.88rem; letter-spacing: 0.04em;
+    color: var(--brass);
+    padding: 3px 0 2px 10px;
+    border-left: 3px solid currentColor;
+  }
+  #statusPill.is-done { color: var(--brass-hi); }
+  #statusPill.is-neutral { color: var(--muted); }
+
+  .text-link {
+    background: none; border: none; padding: 2px 0;
+    color: var(--brass); font-size: 0.9rem; text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .text-link:hover:not(:disabled) { color: var(--brass-hi); }
+  .text-link:disabled { color: var(--muted); opacity: 0.5; text-decoration: none; }
+
+  /* The steel lock faceplate */
+  .faceplate {
+    position: relative;
+    background-color: var(--plate);
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0 1px, transparent 1px 3px);
+    border: 1px solid var(--plate-edge);
+    border-bottom-color: #171b20;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 3px 0 #15191d, 0 10px 22px rgba(0,0,0,0.28);
+    border-radius: 3px;
+    padding: 14px 28px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  }
+
+  .screw {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #6c7785, #232931 70%);
+    box-shadow: inset 0 0 0 1px #14181c;
+  }
+  .screw::after {
+    content: ""; position: absolute; left: 1px; right: 1px; top: 3px; height: 1.4px;
+    background: #111418; transform: rotate(38deg);
+  }
+  .screw.tl { top: 8px; left: 8px; }
+  .screw.tr { top: 8px; right: 8px; transform: rotate(60deg); }
+  .screw.bl { bottom: 8px; left: 8px; transform: rotate(-25deg); }
+  .screw.br { bottom: 8px; right: 8px; transform: rotate(95deg); }
+
+  /* Three locks linked by a steel rod */
+  .locks-rig {
+    display: flex; align-items: center;
+    flex: 1 1 auto; min-width: 0;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .step {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 108px; flex: 0 0 auto;
+    text-align: center;
+  }
+  .step-icon { width: 112px; height: 112px; line-height: 0; }
+  .dial-svg { width: 100%; height: 100%; overflow: visible; }
+
+  .dial-rotor {
+    transform-box: view-box;
+    transform-origin: 60px 60px;
+    transition: transform 0.7s cubic-bezier(0.2, 0.85, 0.25, 1);
+  }
+  .step.open .dial-rotor { transform: rotate(153deg); }
+  .dial-face { transition: fill 0.3s ease; }
+  .step.open .dial-face { fill: #2f2b1e; stroke: #d4af62; }
+  .step.open .dial-bezel { stroke: #d4af62; }
+
+  .step-name {
+    margin-top: 9px;
+    font-family: var(--stencil);
+    font-variation-settings: "wdth" 94, "wght" 600;
+    font-size: 1rem; color: var(--story);
+    letter-spacing: 0.03em;
