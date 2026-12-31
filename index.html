@@ -158,3 +158,40 @@
     font-variation-settings: "wdth" 94, "wght" 600;
     font-size: 1rem; color: var(--story);
     letter-spacing: 0.03em;
+  }
+  .step-state {
+    font-family: var(--stencil);
+    font-size: 0.82rem; color: var(--muted);
+    margin-top: 1px;
+  }
+  .step.active .step-name { color: var(--bone); }
+  .step.active .step-state { color: var(--brass); }
+  .step.open .step-name { color: var(--bone); }
+  .step.open .step-state { color: var(--brass-hi); }
+
+  /* Sliding bolt tongue under each dial */
+  .bolt-track {
+    width: 76px; height: 6px; margin-top: 8px;
+    background: #171b20; border: 1px solid #14181c;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+  }
+  .bolt-tongue {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 58%;
+    background: #8b939e; border-right: 2px solid #565f6a;
+    transition: transform 0.55s cubic-bezier(0.2, 0.85, 0.25, 1), background 0.3s ease;
+  }
+  .step.active .bolt-tongue { background: var(--brass); }
+  .step.open .bolt-tongue { transform: translateX(-92%); background: var(--brass-hi); }
+
+  .connector {
+    flex: 1 1 24px; min-width: 18px; max-width: 72px; height: 7px;
+    margin: 0 8px 67px;
+    background: linear-gradient(180deg, #4a5460, #2d353e 60%, #1f252b);
+    border-top: 1px solid #5c6774;
+    position: relative;
+  }
+  .connector::before {
+    content: ""; position: absolute; left: 0; top: -2px; bottom: -2px; width: 6px;
+    background: #6d7885; border: 1px solid #171b20;
+  }
